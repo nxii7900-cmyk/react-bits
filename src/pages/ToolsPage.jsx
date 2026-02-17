@@ -1,5 +1,5 @@
 import { Box, Flex, Text, Icon } from '@chakra-ui/react';
-import { ChevronDown, Palette, Shapes, ImageIcon, Info } from 'lucide-react';
+import { ChevronDown, Palette, Shapes, ImageIcon, Info, Video } from 'lucide-react';
 import { useRef, useEffect, useState, Suspense, lazy } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import Header from '../components/navs/Header';
@@ -12,8 +12,17 @@ import Aurora from '@/content/Backgrounds/Aurora/Aurora';
 const BackgroundStudio = lazy(() => import('../tools/background-studio/BackgroundStudio'));
 const ShapeMagic = lazy(() => import('../tools/shape-magic/ShapeMagic'));
 const TextureLab = lazy(() => import('../tools/texture-lab/TextureLab'));
+const VideoEditor = lazy(() => import('../tools/video-editor/VideoEditor'));
 
 const TOOLS = [
+  {
+    id: 'video-editor',
+    label: 'Video Editor',
+    icon: Video,
+    component: VideoEditor,
+    description:
+      'A powerful client-side video editor. Upload, trim, mute, resize, and apply effects to your video clips directly in your browser.'
+  },
   {
     id: 'background-studio',
     label: 'Background Studio',
