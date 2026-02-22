@@ -1,5 +1,5 @@
 import { Box, Flex, Text, Icon } from '@chakra-ui/react';
-import { ChevronDown, Palette, Shapes, ImageIcon, Info } from 'lucide-react';
+import { ChevronDown, Palette, Shapes, ImageIcon, Info, Tv } from 'lucide-react';
 import { useRef, useEffect, useState, Suspense, lazy } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import Header from '../components/navs/Header';
@@ -12,6 +12,7 @@ import Aurora from '@/content/Backgrounds/Aurora/Aurora';
 const BackgroundStudio = lazy(() => import('../tools/background-studio/BackgroundStudio'));
 const ShapeMagic = lazy(() => import('../tools/shape-magic/ShapeMagic'));
 const TextureLab = lazy(() => import('../tools/texture-lab/TextureLab'));
+const KickCompanion = lazy(() => import('../tools/kick-companion/KickCompanion'));
 
 const TOOLS = [
   {
@@ -37,6 +38,14 @@ const TOOLS = [
     component: TextureLab,
     description:
       'Apply effects to your images and export the results. Add noise, dithering, halftone, ASCII art, and more. Save your presets for sharing or future use.'
+  },
+  {
+    id: 'kick-companion',
+    label: 'Kick Companion',
+    icon: Tv,
+    component: KickCompanion,
+    description:
+      'Essential tools for Kick streamers. Calculate your potential earnings with the 95/5 revenue split, manage multiple stream views, and save your favorite chat presets.'
   }
 ];
 
